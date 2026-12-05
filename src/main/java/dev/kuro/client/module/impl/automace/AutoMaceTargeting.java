@@ -1,6 +1,7 @@
 package dev.kuro.client.module.impl.automace;
 
 import dev.kuro.client.module.impl.AutoMace;
+import dev.kuro.client.module.impl.AntiBot;
 import dev.kuro.client.util.Friends;
 import dev.kuro.client.util.RotationHandler;
 import net.minecraft.client.Minecraft;
@@ -93,6 +94,9 @@ public class AutoMaceTargeting {
         if (!(entity instanceof LivingEntity living) || !living.isAlive()) return false;
         if (entity.getBoundingBox().distanceToSqr(mc.player.getEyePosition()) > maxDist * maxDist) return false;
 
+        // Anti-bot check
+        if (AntiBot.isBot(entity)) return false;
+
         if (entity instanceof Player p) {
             if (!parent.getTargetPlayers().value) return false;
             if (p.isCreative() || p.isSpectator()) return false;
@@ -109,10 +113,29 @@ public class AutoMaceTargeting {
     public Entity findOptimalTarget(double maxDist) {
         double bestMetric = Double.MAX_VALUE;
         Entity best = null;
+        Vec3 eye = mc.player.getEyePosition();
+        Vec3 look = Vec3.directionFromRotation(mc.player.getXRot(), mc.player.getYRot());
 
         for (Entity e : mc.level.entitiesForRendering()) {
             if (!isValidTarget(e, maxDist)) continue;
-            if (!mc.player.hasLineOfSight(e)) continue;
+            
+            // Friends check
+            if (!parent.getFriends()) continue;
+            
+            // Anti-bot check (already done in isValidTarget, but double-check)
+            if (parent.getAntiBot() && AntiBot.isBot(e)) continue;
+
+            // Visibility check
+            if (parent.getVisCheck() && !mc.player.hasLineOfSight(e)) continue;
+            
+            // FOV check
+            if (parent.getFov() < 180.0) {
+                Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
+                if (to.lengthSqr() > 1.0E-6) {
+                    double ang = Math.toDegrees(Math.acos(Math.max(-1.0, Math.min(1.0, look.dot(to.normalize())))));
+                    if (ang > parent.getFov() / 2.0) continue;
+                }
+            }
 
             double metricValue = mc.player.distanceToSqr(e);
 

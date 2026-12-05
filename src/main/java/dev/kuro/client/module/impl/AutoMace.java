@@ -29,6 +29,10 @@ public class AutoMace extends Module {
     private final Setting.Num densityThreshold = add(new Setting.Num("Density Threshold", 3.0, 1.5, 12.0, 0.1));
     private final Setting.Bool targetPlayers = add(new Setting.Bool("Target Players", true));
     private final Setting.Bool targetMobs = add(new Setting.Bool("Target Mobs", false));
+    private final Setting.Bool friends = add(new Setting.Bool("Attack Friends", false));
+    private final Setting.Bool visCheck = add(new Setting.Bool("Visible only", true));
+    private final Setting.Num fov = add(new Setting.Num("FOV limit", 90, 1, 180, 1));
+    private final Setting.Bool antiBot = add(new Setting.Bool("Anti Bot", true));
     private final Setting.Bool autoSwitch = add(new Setting.Bool("Auto Switch", true));
     private final Setting.Num shieldMode = add(new Setting.Num("Shield Mode (0=None, 1=Slam, 2=Drain)", 1, 0, 2, 1));
     private final Setting.Bool checkFalling = add(new Setting.Bool("Check Falling", true));
@@ -394,6 +398,10 @@ public class AutoMace extends Module {
     public boolean rocketLoop() { return rocketLoop.value; }
     public boolean targetPlayers() { return targetPlayers.value; }
     public boolean targetMobs() { return targetMobs.value; }
+    public boolean getFriends() { return friends.value; }
+    public boolean getVisCheck() { return visCheck.value; }
+    public double getFov() { return fov.value; }
+    public boolean getAntiBot() { return antiBot.value; }
     public double minFall() { return minFallDistance.value; }
     public boolean rocketRecover() { return rocketRecover.value; }
     public boolean getRocketRecover() { return rocketRecover.value; }
