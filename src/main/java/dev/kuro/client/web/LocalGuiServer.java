@@ -31,7 +31,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
 /**
- * Loopback-only HTTP bridge for the bundled LiquidBounce-style GUI.
+ * Loopback-only HTTP bridge for the bundled Saturn Client GUI.
  *
  * The bridge deliberately exposes only module/settings APIs and harmless local
  * UI state. Account, proxy, cloud, browser, file-dialog, clipboard and remote
