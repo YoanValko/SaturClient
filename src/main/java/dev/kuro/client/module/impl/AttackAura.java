@@ -22,34 +22,54 @@ import net.minecraft.world.phys.Vec3;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Attack Aura: port of the "Attack Aura" module from the ru.white client.
+ * Attack Aura - Saturn Client improved attack module.
+ * 
+ * Enhanced version with:
+ *  - Advanced target selection (FOV, visibility, health)
+ *  - Multiple rotation modes with improved smoothness
+ *  - Smart crits and weapon handling
+ *  - Target ESP and hit visualization
  *
+ * Features:
  *  - Target = the valid entity closest to your crosshair (by angle), kept while it stays valid.
  *  - Rotates inside "attack range + pre-aim range", hits inside "attack range" once the weapon is charged and
  *    the (silent) aim is actually on the hitbox.
  *  - Rotation modes: 1 Default (smooth, speeds from the old Matrix mode), 2 Snap (server only sees the angles on the
  *    hit tick), 3 HvH (instant lock), 4 Camera (turns your real view).
- *  - Goes through Auto Weapon (weapon pick / shield axe / mace) and AttackPackets (packet order), like Kill Aura.
- *
- * Not ported: the ru.white server-specific rotation profiles (FunTime, SpookyTime), the sprint-packet tricks (use
- * the WTap module), the movement-correction event and the shattering cube / ghost / ring target ESPs (they rely on
- * that client's own render pipelines). A box target ESP built on WorldGfx replaces them.
+ *  - Goes through Auto Weapon (weapon pick / shield axe / mace) and AttackPackets (packet order).
  */
 public class AttackAura extends Module {
+    // Range & rotation settings
     private final Setting.Num attackRange = add(new Setting.Num("Attack range", 3.0, 2.5, 6.0, 0.1));
     private final Setting.Num preRange = add(new Setting.Num("Pre-aim range", 1.0, 0.0, 3.0, 0.1));
-    private final Setting.Bool players = add(new Setting.Bool("Players", true));
-    private final Setting.Bool naked = add(new Setting.Bool("Naked players", true));
-    private final Setting.Bool mobs = add(new Setting.Bool("Mobs", false));
-    private final Setting.Bool friends = add(new Setting.Bool("Friends", false));
     private final Setting.Num rotation = add(new Setting.Num("Rotation (1-4)", 1, 1, 4, 1));
-    private final Setting.Num cameraSpeed = add(new Setting.Num("Camera speed", 12, 2, 60, 1));
+    
+    // Target filtering
+    private final Setting.Bool players = add(new Setting.Bool("Players", true));
+    private final Setting.Bool mobs = add(new Setting.Bool("Mobs", false));
+    private final Setting.Bool friends = add(new Setting.Bool("Attack friends", false));
+    private final Setting.Bool visCheck = add(new Setting.Bool("Visible only", true));
+    private final Setting.Bool healthCheck = add(new Setting.Bool("Health check", false));
+    private final Setting.Num minHealth = add(new Setting.Num("Min health", 0, 0, 20, 0.5));
+    private final Setting.Bool antiBot = add(new Setting.Bool("Anti Bot", true));
+    private final Setting.Num fov = add(new Setting.Num("FOV limit", 90, 1, 180, 1));
+    
+    // Attack behavior
     private final Setting.Num minCharge = add(new Setting.Num("Min charge", 0.95, 0.1, 1.0, 0.05));
     private final Setting.Bool smartCrits = add(new Setting.Bool("Smart crits", false));
-    private final Setting.Bool throughWalls = add(new Setting.Bool("Hit through blocks", false));
+    private final Setting.Bool throughWalls = add(new Setting.Bool("Hit through walls", false));
     private final Setting.Bool pauseEating = add(new Setting.Bool("Pause while using item", false));
-    private final Setting.Bool esp = add(new Setting.Bool("Target box", true));
-    private final Setting.Hue espColor = add(new Setting.Hue("Target colour", 0.0f).wheel(0.7f, 1f));
+    
+    // Camera mode
+    private final Setting.Num cameraSpeed = add(new Setting.Num("Camera speed", 12, 2, 60, 1));
+    
+    // Target ESP
+    private final Setting.Bool esp = add(new Setting.Bool("Target ESP", true));
+    private final Setting.Hue espColor = add(new Setting.Hue("ESP colour", 0.0f).wheel(0.7f, 1f));
+    
+    // Aim sway
+    private final Setting.Num swayStrength = add(new Setting.Num("Sway strength", 1.0, 0.0, 2.0, 0.05));
+    private final Setting.Num swaySpeed = add(new Setting.Num("Sway speed", 1.0, 0.1, 5.0, 0.1));
 
     private static AttackAura instance;
 
@@ -205,17 +225,31 @@ public class AttackAura extends Module {
         return target != null && CombatReach.rayHitsLen(target, y, p, attackRange.value);
     }
 
+    private boolean isLivingWithHealth(Entity e, int minHealth) {
+        if (!(e instanceof LivingEntity le)) return false;
+        if (!(e instanceof Player p)) return false;
+        return p.getHealth() > minHealth;
+    }
+
     // ----- target selection ---------------------------------------------------------------------------
 
     private LivingEntity pickTarget() {
         LivingEntity best = null;
         double bestAngle = Double.MAX_VALUE;
+        
+        // Calculate FOV limit
+        double maxFovRad = Math.toRadians(fov.intValue());
         Vec3 eye = mc.player.getEyePosition();
         Vec3 look = mc.player.getViewVector(1.0f).normalize();
+
         for (Entity e : mc.level.entitiesForRendering()) {
             if (!(e instanceof LivingEntity le) || !valid(le)) continue;
+
+            // FOV check
             Vec3 to = le.position().add(0, le.getBbHeight() * 0.5, 0).subtract(eye).normalize();
             double angle = Math.acos(Mth.clamp(look.dot(to), -1.0, 1.0));
+            if (angle > maxFovRad && maxFovRad < Math.PI) continue;
+
             if (angle < bestAngle) { bestAngle = angle; best = le; }
         }
         return best;
@@ -226,11 +260,11 @@ public class AttackAura extends Module {
         if (e.isInvulnerable()) return false;
         if (CombatReach.eyeDistance(e) > detectRange()) return false;
         if (!throughWalls.value && !mc.player.hasLineOfSight(e)) return false;
-        if (AntiBot.isBot(e)) return false;
+        if (antiBot.value && AntiBot.isBot(e)) return false;
         if (Friends.is(e) && !friends.value) return false;
+        if (healthCheck.value && isLivingWithHealth(e, minHealth.intValue())) return false;
         if (e instanceof Player p) {
             if (!players.value || p.isSpectator() || p.isCreative()) return false;
-            if (!naked.value && p.getArmorValue() <= 0) return false;
             return true;
         }
         return mobs.value && e instanceof Mob;
@@ -247,11 +281,12 @@ public class AttackAura extends Module {
         double cz = Mth.clamp(eye.z, b.minZ + w * 0.2, b.maxZ - w * 0.2);
         double cy = Mth.clamp(eye.y, b.minY + h * 0.25, b.maxY - h * 0.15);
         double midX = (b.minX + b.maxX) / 2, midY = b.minY + h * 0.65, midZ = (b.minZ + b.maxZ) / 2;
-        double time = System.currentTimeMillis();
+        double time = System.currentTimeMillis() * swayStrength.value;
+        double sway = swaySpeed.value;
         return new Vec3(
-                midX + (cx - midX) * 0.5 + 0.08 * Math.sin(time / 250.0),
+                midX + (cx - midX) * 0.5 + swayStrength.value * 0.08 * Math.sin(time / 250.0),
                 midY + (cy - midY) * 0.5 + h * 0.04 * Math.cos(time / 850.0),
-                midZ + (cz - midZ) * 0.5 + 0.08 * Math.cos(time / 310.0));
+                midZ + (cz - midZ) * 0.5 + swayStrength.value * 0.08 * Math.cos(time / 310.0));
     }
 
     private float[] anglesTo(Vec3 to) {

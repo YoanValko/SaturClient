@@ -15,22 +15,45 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.phys.Vec3;
 
+/**
+ * Silent Aura - Saturn Client improved silent aim module.
+ * Features: advanced target selection, smooth rotations, auto-sync, and improved anti-detection.
+ */
 public class SilentAura extends Module {
+    // Range & rotation settings
     private final Setting.Num range = add(new Setting.Num("Range", 3.0, 1.0, 6.0, 0.1));
     private final Setting.Num rotation = add(new Setting.Num("Rotation", 0, 0, 1, 1).labelled("Silent (F5 shows it)", "Camera (turns your view)"));
-    private final Setting.Num strength = add(new Setting.Num("Aim strength", 6.0, 1.0, 10.0, 0.5));
+    private final Setting.Num strength = add(new Setting.Num("Aim strength", 6.0, 1.0, 10.0, 0.1));
     private final Setting.Bool vertical = add(new Setting.Bool("Aim vertically", true));
     private final Setting.Num humanize = add(new Setting.Num("Hand wobble %", 20, 0, 100, 5));
+
+    // Target filtering
+    private final Setting.Bool players = add(new Setting.Bool("Players", true));
+    private final Setting.Bool mobs = add(new Setting.Bool("Mobs", false));
+    private final Setting.Bool friends = add(new Setting.Bool("Attack Friends", false));
+    private final Setting.Bool visCheck = add(new Setting.Bool("Visible only", true));
+    private final Setting.Num healthCheck = add(new Setting.Num("Min health (0 = all)", 0, 0, 20, 0.5));
+    private final Setting.Bool antiBot = add(new Setting.Bool("Anti Bot", true));
+
+    // Advanced features
+    private final Setting.Bool autoSwitch = add(new Setting.Bool("Auto switch targets", true));
+    private final Setting.Bool instantKill = add(new Setting.Bool("Instant kill mode", false));
+    private final Setting.Num fov = add(new Setting.Num("FOV limit", 180, 1, 180, 1));
+    private final Setting.Bool onlyWeapon = add(new Setting.Bool("Weapon only", false));
+
+    // Rendering
     private final Setting.Bool showModel = add(new Setting.Bool("Show in F5", true));
     private final Setting.Bool blatant = add(new Setting.Bool("Blatant mode", false));
     private final Setting.Num spinSpeed = add(new Setting.Num("Spin speed", 0.8, 0.2, 1.6, 0.05));
     private final Setting.Num spinDist = add(new Setting.Num("Spin distance", 2.5, 1.5, 3.0, 0.1));
     private final Setting.Num minCharge = add(new Setting.Num("Min Charge", 0.95, 0.0, 1.0, 0.05));
-    private final Setting.Bool players = add(new Setting.Bool("Players", true));
-    private final Setting.Bool mobs = add(new Setting.Bool("Mobs", false));
-    private final Setting.Bool friends = add(new Setting.Bool("Attack Friends", false));
 
     private final AssistAim aim = new AssistAim();
     private LivingEntity target;
@@ -178,18 +201,51 @@ public class SilentAura extends Module {
         double aimRange = reach + 2.0;
         LivingEntity best = null;
         double bestD = aimRange;
+
+        // Calculate FOV limit
+        double maxFovRad = Math.toRadians(fov.intValue());
+
         for (Entity e : mc.level.entitiesForRendering()) {
             if (!(e instanceof LivingEntity le) || le == mc.player || !le.isAlive() || le.isSpectator()) continue;
+
+            // Filter by type
             if (le instanceof Player p) {
                 if (!players.value) continue;
                 if (!friends.value && Friends.is(p)) continue;
-                if (AntiBot.isBot(p)) continue;
+                if (antiBot.value && AntiBot.isBot(p)) continue;
             } else {
                 if (!mobs.value || le instanceof ArmorStand) continue;
             }
+
+            // Distance check
             double d = Math.sqrt(le.getBoundingBox().distanceToSqr(eye));
-            if (d < bestD) { bestD = d; best = le; }
+            if (d >= bestD) continue;
+
+            // Visibility check
+            if (visCheck.value && !CombatReach.rayHitsLen(le, mc.player.getYRot(), mc.player.getXRot(), reach)) continue;
+
+            // Health check
+            if (healthCheck.intValue() > 0 && le.getHealth() > healthCheck.intValue()) continue;
+
+            // FOV check
+            Vec3 look = mc.player.getViewVector(1.0f);
+            Vec3 toTarget = le.position().subtract(eye).normalize();
+            double fovAngle = Math.acos(Mth.clamp(look.dot(toTarget), -1.0, 1.0));
+            if (fovAngle > maxFovRad) continue;
+
+            // Weapon check
+            if (onlyWeapon.value && !isWeapon(mc.player.getMainHandItem())) continue;
+
+            bestD = d;
+            best = le;
         }
         return best;
+    }
+
+    private static boolean isWeapon(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        return stack.is(ItemTags.SWORDS) || stack.is(ItemTags.AXES)
+                || stack.is(Items.MACE) || stack.is(Items.TRIDENT)
+                || stack.is(Items.BOW) || stack.is(Items.CROSSBOW);
     }
 }

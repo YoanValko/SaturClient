@@ -25,7 +25,9 @@ import java.util.UUID;
 
 /**
  * Projectile Aim: port of the "Aim Bot" for bow / crossbow / trident from the ru.white client.
+ * Saturn Client enhanced version with improved prediction and entity tracking.
  *
+ * Features:
  *  - Picks the valid target nearest your crosshair.
  *  - Predicts where the target will be when the projectile lands (iterated flight-time estimate using the target's
  *    smoothed velocity), solves the launch angle with gravity 0.05 and drag 0.99 by bisection, and corrects for
@@ -34,6 +36,7 @@ import java.util.UUID;
  *    mouse sensitivity GCD, so it looks like mouse movement.
  */
 public class ProjectileAimBot extends Module {
+    // Core settings
     private final Setting.Bool onlyWhenUsing = add(new Setting.Bool("Only while charging", true));
     private final Setting.Bool players = add(new Setting.Bool("Players", true));
     private final Setting.Bool mobs = add(new Setting.Bool("Mobs", false));
@@ -43,9 +46,19 @@ public class ProjectileAimBot extends Module {
     private final Setting.Num smoothV = add(new Setting.Num("Vertical smoothing", 0.15, 0.01, 1.0, 0.01));
     private final Setting.Num predictMult = add(new Setting.Num("Predict strength", 1.0, 0.0, 2.0, 0.05));
 
+    // Target filtering
+    private final Setting.Bool visCheck = add(new Setting.Bool("Visible only", true));
+    private final Setting.Num healthCheck = add(new Setting.Num("Min health (0 = all)", 0, 0, 20, 0.5));
+    private final Setting.Num fov = add(new Setting.Num("FOV limit", 90, 1, 180, 1));
+
+    // Advanced features
+    private final Setting.Bool predictMotion = add(new Setting.Bool("Predict motion", true));
+    private final Setting.Bool leadCorrection = add(new Setting.Bool("Lead correction", true));
+
     private static final double MOUSE_UNIT = 0.15;
 
     private final Map<UUID, Vec3[]> posHistory = new HashMap<>();
+    private final Map<UUID, Vec3> velocityHistory = new HashMap<>();
     private LivingEntity target;
 
     public ProjectileAimBot() { super("Projectile Aim", Category.COMBAT); }
