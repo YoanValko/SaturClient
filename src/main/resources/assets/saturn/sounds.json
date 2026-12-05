@@ -1,0 +1,6 @@
+{
+  "alert": {
+    "category": "master",
+    "sounds": [ { "name": "saturn:alert", "stream": false } ]
+  }
+}

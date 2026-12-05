@@ -1,0 +1,1330 @@
+{
+  "modules": {
+    "Hitboxes": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Players": true,
+        "Mobs": false,
+        "End crystals": false,
+        "Range (blocks)": 64.0,
+        "Fill opacity": 45.0,
+        "Thickness": 1.0,
+        "Show expanded box": true,
+        "Smooth motion": false,
+        "Glow": false,
+        "Color": 0.55,
+        "Color sat": 0.6,
+        "Color val": 1.0,
+        "Separate outline colour": false,
+        "Outline color": 0.55,
+        "Outline color sat": 0.4,
+        "Outline color val": 1.0,
+        "Friend colour": true,
+        "Invisible": true
+      }
+    },
+    "Tracers": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Color": 0.15,
+        "Color sat": 0.78,
+        "Color val": 1.0,
+        "Thickness": 1.0,
+        "Aim at body": true,
+        "Invisible": true
+      }
+    },
+    "Bow Aim": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Crossbows": true,
+        "Show bow when not drawing": false,
+        "Color": 0.55,
+        "Color sat": 0.78,
+        "Color val": 1.0,
+        "Hit color": 0.0,
+        "Hit color sat": 0.78,
+        "Hit color val": 1.0,
+        "Thickness": 2.0,
+        "Landing marker": true,
+        "Glow": true,
+        "Detect entities": true,
+        "Labels": true,
+        "Max flight (ticks)": 100.0
+      }
+    },
+    "Pearl Finder": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Range": 128.0,
+        "Color": 0.83,
+        "Color sat": 0.78,
+        "Color val": 1.0,
+        "Landing color": 0.12,
+        "Landing color sat": 0.78,
+        "Landing color val": 1.0,
+        "Thickness": 2.0,
+        "Glow": true,
+        "Fill": true,
+        "Tracers": true,
+        "Labels": true,
+        "Predicted path": true,
+        "Landing marker": true,
+        "Unknown owners": true,
+        "Friends": false
+      }
+    },
+    "Player Indicator": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Color": 0.56,
+        "Color sat": 0.78,
+        "Color val": 1.0,
+        "Size": 7.0,
+        "Range": 100.0,
+        "Names": true,
+        "Distance": true,
+        "Colour by health": false,
+        "Bobbing": true,
+        "Glow %": 70.0,
+        "Pulse": true,
+        "Crosshair arrows": true,
+        "Ring radius": 55.0,
+        "Head markers": false,
+        "Invisible": true,
+        "Friends": true
+      }
+    },
+    "Jump Bubbles": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Follow theme": true,
+        "Color": 0.83,
+        "Color sat": 0.78,
+        "Color val": 1.0,
+        "Rings": 2.0,
+        "Size (blocks)": 1.6,
+        "Lifetime (ticks)": 20.0,
+        "Range": 48.0,
+        "Filled bubble": true,
+        "Glow": true,
+        "Include yourself": false,
+        "Friends": true
+      }
+    },
+    "Player Trails": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Style": 0.0,
+        "Color mode": 0.0,
+        "Color": 0.58,
+        "Color sat": 0.78,
+        "Color val": 1.0,
+        "Color 2": 0.85,
+        "Color 2 sat": 0.78,
+        "Color 2 val": 1.0,
+        "Rainbow speed": 1.0,
+        "Length (ticks)": 26.0,
+        "Width (blocks)": 0.32,
+        "Opacity %": 85.0,
+        "Particles per tick": 3.0,
+        "Height": 0.0,
+        "Glow": true,
+        "Only while moving": true,
+        "Hide behind walls": true,
+        "Yourself": true,
+        "Show in first person": true,
+        "Other players": false,
+        "Friends use friend colour": true,
+        "Range": 48.0
+      }
+    },
+    "Reach Circle": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Follow theme": true,
+        "Color": 0.83,
+        "Color sat": 0.78,
+        "Color val": 1.0,
+        "In reach color": 0.0,
+        "In reach color sat": 0.78,
+        "In reach color val": 1.0,
+        "Reach (blocks)": 3.0,
+        "Add your hitbox": true,
+        "Range": 40.0,
+        "Filled bubble": true,
+        "Glow": true,
+        "Pulse": true,
+        "Friends": false,
+        "Include yourself": false
+      }
+    },
+    "Trigger Bot": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Extra delay min (ticks)": 0.0,
+        "Extra delay max (ticks)": 0.0,
+        "Mouse over delay min (ms)": 0.0,
+        "Mouse over delay max (ms)": 0.0,
+        "Late fire": false,
+        "Late fire delay min (ticks)": 1.0,
+        "Late fire delay max (ticks)": 2.0,
+        "Require mouse down": false,
+        "Ignore activation click": false,
+        "Air crits": false,
+        "Shield check": false,
+        "Select first hit": false,
+        "Target miss chance %": 0.0,
+        "Early hit chance %": 0.0,
+        "Weapons only": false,
+        "Players": true,
+        "Ignore bots (Anti Bot)": true,
+        "Other mobs": false
+      }
+    },
+    "Anti Bot": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Tab list": true,
+        "Valid name": true,
+        "No color codes": true,
+        "Ping present": false
+      }
+    },
+    "Hover Totem": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Hover ticks": 2.0,
+        "Only empty offhand": true
+      }
+    },
+    "Auto Clicker": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "CPS": 10.0,
+        "Min charge": 0.0,
+        "Players": true,
+        "Other mobs": true,
+        "Pause while using item": true
+      }
+    },
+    "Kill Aura": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Range": 3.5,
+        "Players": true,
+        "Other mobs": false,
+        "Min charge": 0.95
+      }
+    },
+    "Silent Aura": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Range": 3.0,
+        "Rotation": 0.0,
+        "Aim strength": 6.0,
+        "Aim vertically": true,
+        "Hand wobble %": 20.0,
+        "Show in F5": true,
+        "Blatant mode": false,
+        "Spin speed": 0.8,
+        "Spin distance": 2.5,
+        "Min Charge": 0.95,
+        "Players": true,
+        "Mobs": false,
+        "Attack Friends": false
+      }
+    },
+    "Breach Swap": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Breach only": true,
+        "Only from sword": true,
+        "Swap back": 2.0
+      }
+    },
+    "Auto Mace": {
+      "enabled": true,
+      "key": -1,
+      "settings": {
+        "Range": 3.0,
+        "Aim Range": 4.5,
+        "Min Fall Distance": 1.5,
+        "Density Threshold": 3.0,
+        "Target Players": true,
+        "Target Mobs": false,
+        "Auto Switch": true,
+        "Shield Mode (0\u003dNone, 1\u003dSlam, 2\u003dDrain)": 1.0,
+        "Check Falling": true,
+        "Fast Stun Slam": true,
+        "Stun Slam Delay (ms)": 50.0,
+        "Stay on Mace": false,
+        "Swap Back on Hit": true,
+        "Retry Slam": true,
+        "Retry Delay": 250.0,
+        "Spear Mace Dtap": false,
+        "Require Full Charge": false,
+        "H Aim Speed": 6.9,
+        "V Aim Speed": 6.800000000000001,
+        "Aim Strength": 1.6,
+        "Max Angle": 90.0,
+        "Aim Vertically": true,
+        "Aim Noise": 1.0,
+        "Auto rocket dive": false,
+        "Rocket loop": false,
+        "Rocket target range": 48.0,
+        "Rocket attack range": 3.0,
+        "Rocket snap FOV": 360.0,
+        "Rocket height above": 8.0,
+        "Firework delay ms": 650.0,
+        "Drop delay ms": 120.0,
+        "Rocket attack delay ms": 100.0,
+        "Re-equip delay ms": 150.0,
+        "Glide delay ms": 100.0,
+        "Rocket aim offset": 1.5,
+        "Rocket Recover": true
+      }
+    },
+    "Crystal Aura": {
+      "enabled": true,
+      "key": -1,
+      "settings": {
+        "Place range": 4.5,
+        "Break range": 4.5,
+        "Wall range": 3.0,
+        "Min damage": 6.0,
+        "Max self damage": 8.0,
+        "Place delay": 0.0,
+        "Break delay": 0.0,
+        "Silent rotate": true,
+        "Auto switch": true,
+        "Players": true,
+        "Predict motion": true
+      }
+    },
+    "Simple Crystal Aura": {
+      "enabled": true,
+      "key": -1,
+      "settings": {
+        "Range": 5.0,
+        "Place delay (ms)": 200.0,
+        "Break delay (ms)": 100.0,
+        "Rotate to block": true,
+        "Only near enemy": true,
+        "Enemy range": 6.0,
+        "Obsidian only": false
+      }
+    },
+    "Attack Aura": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Attack range": 3.0,
+        "Pre-aim range": 1.0,
+        "Players": true,
+        "Naked players": true,
+        "Mobs": false,
+        "Friends": false,
+        "Rotation (1-4)": 1.0,
+        "Camera speed": 12.0,
+        "Min charge": 0.95,
+        "Smart crits": false,
+        "Hit through blocks": false,
+        "Pause while using item": false,
+        "Target box": true,
+        "Target colour": 0.0,
+        "Target colour sat": 0.7,
+        "Target colour val": 1.0
+      }
+    },
+    "Backtrack": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Mode": 0.0,
+        "Delay (ms)": 100.0,
+        "Range": 6.0,
+        "Skip friends": true
+      }
+    },
+    "Projectile Aim": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Only while charging": true,
+        "Players": true,
+        "Mobs": false,
+        "Friends": false,
+        "Range": 30.0,
+        "Horizontal smoothing": 0.15,
+        "Vertical smoothing": 0.15,
+        "Predict strength": 1.0
+      }
+    },
+    "Auto Anchor": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Range": 4.5,
+        "Min damage": 8.0,
+        "Max self": 10.0,
+        "Delay": 1.0,
+        "Silent rotate": true,
+        "Auto switch": true
+      }
+    },
+    "Anchor Macro": {
+      "enabled": true,
+      "key": -1,
+      "settings": {
+        "Detonate": true,
+        "Limit self damage": false,
+        "Max self damage": 10.0,
+        "Extra delay (ticks)": 0.0
+      }
+    },
+    "Anchor Aura": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Mode": 0.0,
+        "Activate Key (code)": -1.0,
+        "Repeat": true,
+        "Auto Aim": true,
+        "Silent Aim": false,
+        "Aim Speed": 120.0,
+        "Render Position": true,
+        "Fill Color": 0.583,
+        "Fill Color sat": 1.0,
+        "Fill Color val": 1.0,
+        "Fill Alpha": 40.0,
+        "Outline Color": 0.0,
+        "Outline Color sat": 0.0,
+        "Outline Color val": 1.0,
+        "Outline Alpha": 255.0,
+        "Can Place Legit": true,
+        "Safe Anchor": false,
+        "Safety Timeout (ms)": 200.0,
+        "Min Damage": 6.0,
+        "Charges min": 1.0,
+        "Charges max": 1.0,
+        "Charge Delay (ticks) min": 1.0,
+        "Charge Delay (ticks) max": 1.0,
+        "Explode Slot": 1.0,
+        "Explode Delay (ticks) min": 1.0,
+        "Explode Delay (ticks) max": 1.0
+      }
+    },
+    "Safe Anchor": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Place near player": true,
+        "Target range": 6.0,
+        "Silent aim": true,
+        "Aim speed (deg/tick)": 45.0,
+        "Require cover": false,
+        "Extra delay (ticks)": 0.0
+      }
+    },
+    "Crystal Dtap": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Launch": 0.0,
+        "Crystals": 2.0,
+        "Target range": 5.0,
+        "Min damage": 6.0,
+        "Limit self damage": false,
+        "Max self damage": 10.0,
+        "Silent aim": true,
+        "Extra delay (ticks)": 0.0
+      }
+    },
+    "Auto Weapon": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Prefer sword": true,
+        "Prefer axe": false,
+        "Prefer mace": false,
+        "Priority: 0 def 1 kb 2 dmg 3 spd": 0.0,
+        "Auto shield break": true,
+        "Auto mace": true,
+        "Stun slam (axe, then mace)": true,
+        "Density from fall (blocks)": 3.0,
+        "Use any mace if none": true,
+        "Switch back (ticks)": 20.0,
+        "Change on target": true,
+        "Change on attack": false,
+        "Only from weapon": true,
+        "Follow-up gap (ticks)": 1.0,
+        "Assume shield down after axe (ticks, 0 \u003d off)": 4.0,
+        "Debug (chat log)": false
+      }
+    },
+    "Auto Box": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Range": 5.0,
+        "Cobweb first": true,
+        "Opening": 1.0,
+        "Roof": true,
+        "Front side only": false,
+        "Rotation": 0.0,
+        "Aim speed": 6.0,
+        "Finish time (s)": 2.0,
+        "Delay": 1.0,
+        "Highlights": true,
+        "Block color": 0.55,
+        "Block color sat": 0.78,
+        "Block color val": 1.0,
+        "Opening color": 0.38,
+        "Opening color sat": 0.78,
+        "Opening color val": 1.0,
+        "Cobweb color": 0.14,
+        "Cobweb color sat": 0.78,
+        "Cobweb color val": 1.0,
+        "Thickness": 2.0,
+        "Glow": true
+      }
+    },
+    "Auto Cobweb": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Range": 4.5,
+        "Head too": false,
+        "Finish time (s)": 2.0,
+        "Delay": 2.0
+      }
+    },
+    "Aim Assist": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Distance": 4.5,
+        "Max Angle": 90.0,
+        "Aim Vertically": true,
+        "Horizontal Speed": 10.0,
+        "Vertical Speed": 10.0,
+        "Players": true,
+        "Require Mouse Down": true
+      }
+    },
+    "Surround": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Blocks/tick": 2.0,
+        "Delay": 1.0,
+        "Finish time (s)": 2.0,
+        "Head level too": false,
+        "Floor under feet": false,
+        "Only on ground": true,
+        "Off if I move": true,
+        "Obsidian only": false
+      }
+    },
+    "Totem Pops": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Chat message": true,
+        "Alert sound": false,
+        "HUD list": true,
+        "List time (s)": 60.0,
+        "Count yourself": false,
+        "Ignore friends": false,
+        "Death message": true,
+        "Totem pops X": -1.0,
+        "Totem pops Y": -1.0
+      }
+    },
+    "HUD": {
+      "enabled": true,
+      "key": -1,
+      "settings": {
+        "UI theme": 2.0,
+        "Color": 0.6,
+        "Saturation": 0.0,
+        "Menu opacity %": 92.0,
+        "Overlay opacity %": 82.0,
+        "Corner radius": 4.0,
+        "Menu blur": true,
+        "Glow %": 60.0,
+        "Blob shape": true,
+        "One accent colour": false,
+        "Glass plates": true,
+        "Title pill": true,
+        "Keybinds panel": true,
+        "Armor panel": true,
+        "Target HUD": true,
+        "Module list": true,
+        "Steady view (ESP)": true,
+        "Title pill X": -1.0,
+        "Title pill Y": -1.0,
+        "Keybinds X": -1.0,
+        "Keybinds Y": -1.0,
+        "Armor panel X": -1.0,
+        "Armor panel Y": -1.0,
+        "Target HUD X": -1.0,
+        "Target HUD Y": -1.0,
+        "Module list X": -1.0,
+        "Module list Y": -1.0
+      }
+    },
+    "Sidebar UI": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Descriptions": true,
+        "Category counts": true
+      }
+    },
+    "Blob UI": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Show counts": true,
+        "Falling snow": true
+      }
+    },
+    "Glass UI": {
+      "enabled": true,
+      "key": -1,
+      "settings": {
+        "Opacity %": 100.0,
+        "Descriptions": true,
+        "Cursor light": true,
+        "Animation speed": 1.0
+      }
+    },
+    "Fullbright": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Knife": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Knife": 1.0,
+        "Size": 1.0,
+        "Trail": true,
+        "Trail length (s)": 0.2,
+        "Inspect key code (GLFW)": 71.0,
+        "Offset X": 0.0,
+        "Offset Y": 0.0,
+        "Offset Z (+ \u003d closer)": 0.0,
+        "Match sword material": true,
+        "Draw animation": true,
+        "Hit cancels inspect": true,
+        "Attack animation": true
+      }
+    },
+    "Username Hider": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Radial Menu": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Close after sending": true
+      }
+    },
+    "Player Info": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Range": 128.0,
+        "Name": true,
+        "Ping": true,
+        "Distance": false,
+        "Held items": false
+      }
+    },
+    "Nametags": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Range": 128.0,
+        "Name": true,
+        "Ping": false,
+        "Distance": false,
+        "Health Bar": true,
+        "Health Text": true,
+        "Armor": true,
+        "Held Items": false,
+        "IRL Time": true,
+        "24h Clock": true,
+        "Seconds": false,
+        "Hide Vanilla Tags": true
+      }
+    },
+    "Clock": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "X": 6.0,
+        "Y": 20.0,
+        "24h Clock": true,
+        "Seconds": true,
+        "Date": false
+      }
+    },
+    "Performance": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "X": 6.0,
+        "Y": 38.0,
+        "FPS": true,
+        "1% low": true,
+        "Frame time": false,
+        "Ping": true,
+        "TPS": true,
+        "Memory": false,
+        "Entities": false,
+        "Limit FPS when unfocused": false,
+        "Unfocused FPS": 20.0
+      }
+    },
+    "Stopwatch": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "X": 6.0,
+        "Y": 100.0,
+        "Mode": 1.0,
+        "Countdown (seconds)": 300.0,
+        "Tenths of a second": false,
+        "Chime at zero": true
+      }
+    },
+    "Armor HUD": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "X": 6.0,
+        "Y": 70.0,
+        "Layout": 0.0,
+        "Durability %": true,
+        "Durability bar": true,
+        "Offhand": false,
+        "Held item": false
+      }
+    },
+    "Potion HUD": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "X": 6.0,
+        "Y": 130.0,
+        "Effect colour dot": true,
+        "Warn when running out": true
+      }
+    },
+    "Keystrokes": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "X": 6.0,
+        "Y": 180.0,
+        "Mouse buttons": true,
+        "CPS": true,
+        "Space bar": true
+      }
+    },
+    "Coord Share": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Action": 0.0,
+        "Dimension": true,
+        "Nether / Overworld equivalent": false
+      }
+    },
+    "Chat Timestamps": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "24h Clock": true,
+        "Seconds": true
+      }
+    },
+    "Chat Mentions": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Highlight colour": 0.13,
+        "Highlight colour sat": 0.85,
+        "Highlight colour val": 1.0,
+        "Bold": true,
+        "Ping sound": true,
+        "Toast": true
+      }
+    },
+    "Notifications": {
+      "enabled": true,
+      "key": -1,
+      "settings": {
+        "Duration (s)": 2.5,
+        "Position": 0.0,
+        "Show enabled": true,
+        "Show disabled": true,
+        "Notifications X": -1.0,
+        "Notifications Y": -1.0
+      }
+    },
+    "Freecam": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Speed": 0.8
+      }
+    },
+    "Ding Dong Builder": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Blocks/tick": 2.0,
+        "Finish time (s)": 2.0,
+        "Delay": 1.0
+      }
+    },
+    "Toggle All": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Flight": {
+      "enabled": false,
+      "key": 71,
+      "settings": {
+        "Speed": 0.5
+      }
+    },
+    "Freeze": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Move locally": true,
+        "Snap back on release": false,
+        "Local lock: snap if pushed": true,
+        "Local lock: freeze mid-air": true
+      }
+    },
+    "Elytra Fly": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Speed": 1.5,
+        "Vertical speed": 0.8,
+        "Boost mode": false
+      }
+    },
+    "Elytra Hop": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Jab lead (ticks)": 2.0,
+        "Min hunger (Lunge)": 6.0,
+        "Dive pitch (0 \u003d off)": 0.0,
+        "Jab pitch": 5.0,
+        "Only while holding W": true
+      }
+    },
+    "No Fall": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Min fall distance": 2.5
+      }
+    },
+    "Auto MLG": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Min fall (blocks)": 4.0,
+        "Place distance (eyes)": 4.4,
+        "Pick water up": true,
+        "Restore view": true
+      }
+    },
+    "Pearl Catch": {
+      "enabled": false,
+      "key": 341,
+      "settings": {
+        "V Aim Speed": 5.0,
+        "Aim Strength": 1.0,
+        "Aim Noise": 0.5,
+        "Use current aim": true,
+        "Charge delay (ticks)": 0.0,
+        "Min activation delay (ms)": 500.0,
+        "Random delay (ticks)": 1.0,
+        "Max aim ticks": 20.0,
+        "Chat messages": true
+      }
+    },
+    "Sprint": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Cancel invis": false,
+        "Omni (any direction)": false
+      }
+    },
+    "Keep Sprint": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Slow down normal": 1.0,
+        "Slow down on velocity": 1.0,
+        "Keep sprint normal": true,
+        "Keep sprint on velocity": true,
+        "Only in air": false
+      }
+    },
+    "WTap": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Dynamic (S-tap when close)": true,
+        "Keyboard delay min (ticks)": 1.0,
+        "Keyboard delay max (ticks)": 2.0,
+        "Range min": 0.0,
+        "Range max": 3.5,
+        "S-Tap distance": 2.7,
+        "Only sprinting": true,
+        "Only ground": false
+      }
+    },
+    "Bhop": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Air speed": 0.0
+      }
+    },
+    "Scaffold": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Legit Mode": false,
+        "Sneak Delay (ms)": 100.0
+      }
+    },
+    "Auto Walk": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Entity Speed": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Speed": 1.0
+      }
+    },
+    "Boat Fly": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Horizontal speed": 0.8,
+        "Climb speed (jump)": 0.35,
+        "Sink speed (no jump)": 0.0,
+        "Exit / re-enter every (ticks)": 8.0,
+        "Only move while a key is held": false
+      }
+    },
+    "Auto Tunnel": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Reach": 4.0,
+        "2 high": true,
+        "Walk forward": true,
+        "Auto tool": true
+      }
+    },
+    "Auto Miner": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Break with right click": true,
+        "Walk forward": true,
+        "Aim at block": true,
+        "Cave detection": true,
+        "Look ahead (blocks)": 3.0,
+        "Cave margin (blocks)": 1.0,
+        "Switch off on cave": false,
+        "Auto buy pickaxe (/ah)": true,
+        "Replace at durability": 3.0,
+        "GUI delay (ticks)": 10.0,
+        "Buy attempts": 3.0
+      }
+    },
+    "Auto Eat": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Eat at hunger": 14.0
+      }
+    },
+    "Auto Tool": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Switch back": true,
+        "Switch back delay (ticks)": 4.0,
+        "Save durability": true
+      }
+    },
+    "Auto Fish": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Auto cast": true,
+        "Reel delay (ticks)": 6.0,
+        "Cast delay (ticks)": 20.0,
+        "Recast timeout (s)": 45.0
+      }
+    },
+    "No Slow": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Reach": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Block reach": 6.0,
+        "Entity reach": 4.0,
+        "Hit chance (%)": 100.0
+      }
+    },
+    "Hitbox Expand": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Size (blocks)": 0.3,
+        "Players": true,
+        "Mobs": false,
+        "End crystals": true,
+        "Skip friends": true
+      }
+    },
+    "Auto Totem": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Delay (ticks)": 1.0,
+        "Replace offhand item": true
+      }
+    },
+    "Safe Walk": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Max drop": 3.0
+      }
+    },
+    "Freelook": {
+      "enabled": false,
+      "key": 88,
+      "settings": {
+        "Hold to use": true,
+        "Third person": true,
+        "Smooth return": true,
+        "Glide speed": 10.0,
+        "Camera distance": 4.0
+      }
+    },
+    "Zoom": {
+      "enabled": false,
+      "key": 67,
+      "settings": {
+        "Zoom (x)": 4.0,
+        "Hold to use": true,
+        "Smooth zoom": true,
+        "Scroll to change zoom": true,
+        "Slow mouse while zoomed": true
+      }
+    },
+    "Item ESP": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Color": 0.55,
+        "Color sat": 0.78,
+        "Color val": 1.0,
+        "Highlight color": 0.12,
+        "Highlight color sat": 0.78,
+        "Highlight color val": 1.0,
+        "Range": 64.0,
+        "Thickness": 1.0,
+        "Boxes": true,
+        "Labels": true,
+        "Show distance": true,
+        "Tracers": false,
+        "Only highlighted items": false,
+        "Max labels": 30.0
+      }
+    },
+    "Chest Stealer": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Delay (ticks)": 1.0,
+        "Auto close": false
+      }
+    },
+    "Inv Sorter": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Delay (ticks)": 1.0
+      }
+    },
+    "Auto Replenish": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Delay (ticks)": 1.0
+      }
+    },
+    "Auto Armor": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Delay (ticks)": 2.0
+      }
+    },
+    "Criticals": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Velocity": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Horizontal %": 0.0,
+        "Vertical %": 0.0
+      }
+    },
+    "Jump Reset": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Chance %": 100.0
+      }
+    },
+    "Auto Shield Break": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Auto attack": true,
+        "Switch back": true,
+        "Delay (ticks)": 0.0
+      }
+    },
+    "Auto Dtap": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Taps": 2.0,
+        "Auto break": true,
+        "Auto delay (ticks)": 0.0
+      }
+    },
+    "Fast Crystal": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Fast place": true,
+        "Instant break": true,
+        "Only when aimed at": true,
+        "Break range": 4.0,
+        "Place delay (ticks)": 0.0,
+        "Retry hit after (ticks)": 6.0,
+        "Max hits per second": 20.0
+      }
+    },
+    "Elytra Swap": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Macro": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Speed": 1.0,
+        "Loop": false,
+        "Replay camera turns": true
+      }
+    },
+    "Macro Record": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Waypoints": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Show distance": true,
+        "Death point": true,
+        "Max distance (0\u003dany)": 0.0
+      }
+    },
+    "Snowflakes": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Amount": 150.0,
+        "Speed": 1.0,
+        "Big flakes": true
+      }
+    },
+    "Add Waypoint": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Sky": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Gray sky": false,
+        "Gray brightness %": 55.0,
+        "Sky color": 0.6,
+        "Sky color amount %": 0.0,
+        "White clouds": true,
+        "Match fog": true,
+        "Hide sunset glow": true
+      }
+    },
+    "Spear Swap": {
+      "enabled": true,
+      "key": -1,
+      "settings": {
+        "Lunge spears only": true,
+        "Swap on air clicks": true,
+        "From any item": true,
+        "Swap back delay": 0.0,
+        "Rapid Optimizer": true
+      }
+    },
+    "Clutch": {
+      "enabled": true,
+      "key": 342,
+      "settings": {
+        "Silent aim (don\u0027t move camera)": false,
+        "Range (blocks)": 4.5,
+        "Timeout (ticks)": 10.0,
+        "Auto toggle": true,
+        "Chat messages": false,
+        "Bridge mode": true,
+        "Bridge distance": 2.0,
+        "Fail detection": true,
+        "H Aim Speed": 5.0,
+        "V Aim Speed": 5.0
+      }
+    },
+    "Friends": {
+      "enabled": true,
+      "key": -1,
+      "settings": {
+        "Friend color": 0.4,
+        "Friend color sat": 0.7,
+        "Friend color val": 1.0,
+        "Add-nearby range": 8.0
+      }
+    },
+    "Attack Packets": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Swing before attack": false,
+        "Send before movement packet": true
+      }
+    },
+    "Fake Player": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Health": 20.0,
+        "Copy My Gear": true,
+        "Motion": 0.0,
+        "Move Speed": 0.25,
+        "Distance": 3.0,
+        "Knockback": true,
+        "Respawn On Death": true,
+        "Damage In Chat": true
+      }
+    },
+    "No Jump Delay": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Fast Place": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Delay (ticks)": 0.0,
+        "Blocks only": true
+      }
+    },
+    "No Break Delay": {
+      "enabled": false,
+      "key": -1,
+      "settings": {}
+    },
+    "Step": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Height": 1.0,
+        "Disable on sneak": false
+      }
+    },
+    "No Web": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Speed": 0.35
+      }
+    },
+    "Config": {
+      "enabled": false,
+      "key": -1,
+      "settings": {
+        "Slot": 1.0,
+        "Export friends": false
+      }
+    }
+  }
+}

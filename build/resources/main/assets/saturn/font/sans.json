@@ -1,0 +1,6 @@
+{
+  "providers": [
+    { "type": "ttf", "file": "saturn:instrument_sans.ttf", "shift": [0, 0], "size": 10.0, "oversample": 16 },
+    { "type": "reference", "id": "minecraft:default" }
+  ]
+}

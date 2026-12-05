@@ -1,0 +1,12 @@
+{
+  "name": "BlockCounter",
+  "description": "Shows the number of blocks available for bridging.",
+  "enabled": true,
+  "singleton": true,
+  "alignment": {
+    "horizontalAlignment": "Center",
+    "horizontalOffset": -20,
+    "verticalAlignment": "CenterTranslated",
+    "verticalOffset": 0
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "beautifybounce",
+  "name": "BeautifyBounce",
+  "version": "1.0.0",
+  "authors": ["asitnix"],
+  "colors": {
+    "Accent": "#4677ff",
+    "Tint": "#000000"
+  },
+  "screens": ["clickgui"],
+  "overlays": [],
+  "components": [],
+  "fonts": [
+    "SF/SF-Pro-Text-Bold.otf",
+    "SF/SF-Pro-Text-Light.otf",
+    "SF/SF-Pro-Text-Medium.otf",
+    "SF/SF-Pro-Text-Regular.otf"
+  ],
+  "backgrounds": [],
+  "values": []
+}

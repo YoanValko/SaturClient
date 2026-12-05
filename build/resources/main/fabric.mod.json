@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "saturn",
+  "version": "1.0.0-alpha",
+  "name": "Saturn Client Alpha",
+  "description": "Client-side customization and utility mod with a draggable-window GUI.",
+  "icon": "assets/saturn/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.saturn.client.SaturnClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "saturn.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
