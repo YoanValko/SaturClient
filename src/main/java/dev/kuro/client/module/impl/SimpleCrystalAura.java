@@ -39,6 +39,10 @@ public class SimpleCrystalAura extends Module {
     private final Setting.Num enemyRange = add(new Setting.Num("Enemy range", 6.0, 1.0, 15.0, 0.5));
     private final Setting.Bool obsidianOnly = add(new Setting.Bool("Obsidian only", false));
 
+    private final Setting.Bool visCheck = add(new Setting.Bool("Visible only", true));
+    private final Setting.Num fov = add(new Setting.Num("FOV limit", 180, 1, 180, 1));
+    private final Setting.Bool antiBot = add(new Setting.Bool("Anti Bot", true));
+    
     private long lastPlace, lastBreak;
     private int prevSlot = -1;
 
@@ -127,9 +131,24 @@ public class SimpleCrystalAura extends Module {
 
     private boolean enemyNear(BlockPos pos) {
         Vec3 c = Vec3.atCenterOf(pos);
+        Vec3 eye = mc.player.getEyePosition();
+        Vec3 look = mc.player.getViewVector(1.0f).normalize();
+        double maxFovRad = Math.toRadians(fov.intValue());
+
         for (Player p : mc.level.players()) {
             if (p == mc.player || p.isSpectator() || !p.isAlive()) continue;
-            if (Friends.shield(p) || AntiBot.isBot(p)) continue;
+            if (Friends.shield(p) || (antiBot.value && AntiBot.isBot(p))) continue;
+            
+            // Visibility check
+            if (visCheck.value && !mc.player.hasLineOfSight(p)) continue;
+
+            // FOV check
+            if (maxFovRad < Math.PI) {
+                Vec3 to = p.position().add(0, p.getBbHeight() * 0.5, 0).subtract(eye).normalize();
+                double angle = Math.acos(Mth.clamp(look.dot(to), -1.0, 1.0));
+                if (angle > maxFovRad) continue;
+            }
+            
             if (p.position().distanceTo(c) <= enemyRange.value) return true;
         }
         return false;

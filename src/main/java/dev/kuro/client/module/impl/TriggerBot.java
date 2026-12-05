@@ -6,6 +6,7 @@ import dev.kuro.client.setting.Setting;
 import dev.kuro.client.util.CombatControl;
 import dev.kuro.client.util.CombatReach;
 import dev.kuro.client.util.Friends;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.concurrent.ThreadLocalRandom;
@@ -25,8 +27,7 @@ import java.util.concurrent.ThreadLocalRandom;
  *  canAttack gates → crosshair entity → select-first-hit → mouse-over delay →
  *  isAttackReady(extraDelay offset) → optional miss chance → swing via AttackPackets.
  *
- * Not Vape bytecode; behaviour reimplemented on Kuro systems
- * (AttackPackets, AutoWeapon, CombatReach, CombatControl).
+ * Enhanced with Saturn Client target filtering (FOV, Visibility).
  */
 public class TriggerBot extends Module {
 
@@ -50,6 +51,10 @@ public class TriggerBot extends Module {
     private final Setting.Bool players = add(new Setting.Bool("Players", true));
     private final Setting.Bool ignoreBots = add(new Setting.Bool("Ignore bots (Anti Bot)", true));
     private final Setting.Bool mobs = add(new Setting.Bool("Other mobs", false));
+
+    // ---- Saturn Client additions ----
+    private final Setting.Bool visCheck = add(new Setting.Bool("Visible only", true));
+    private final Setting.Num fov = add(new Setting.Num("FOV limit", 180, 1, 180, 1));
 
     // ---- state (mirrors Vape fields) ----
     private long attackTimerMs;
@@ -183,6 +188,20 @@ public class TriggerBot extends Module {
         if (!(entity instanceof LivingEntity living) || !living.isAlive()) return false;
         if (entity == mc.player) return false;
         if (Friends.shield(entity) || (ignoreBots.value && AntiBot.isBot(entity))) return false;
+        
+        // FOV check
+        double maxFovRad = Math.toRadians(fov.intValue());
+        if (maxFovRad < Math.PI) {
+            Vec3 eye = mc.player.getEyePosition();
+            Vec3 look = mc.player.getViewVector(1.0f).normalize();
+            Vec3 to = entity.position().add(0, entity.getBbHeight() * 0.5, 0).subtract(eye).normalize();
+            double angle = Math.acos(Mth.clamp(look.dot(to), -1.0, 1.0));
+            if (angle > maxFovRad) return false;
+        }
+        
+        // Visibility check
+        if (visCheck.value && !mc.player.hasLineOfSight(entity)) return false;
+
         if (entity instanceof Player p) {
             if (!players.value || p.isSpectator()) return false;
             if (shieldCheck.value && AutoWeapon.wouldBlockHit(p)

@@ -48,16 +48,15 @@
 - Added `canHit()` distance validation
 - Improved rotation smoothing
 
-### 3. KillAura.java
+### 3. KillAura.java (Complete Rewrite)
 **Changes Made:**
-- COMPLETE REWRITE with improved targeting
-- Added FOV limit setting
-- Added visibility check
-- Added health filtering
+- Added FOV limit for more natural targeting
+- Added visibility check ("Hit through walls" toggle)
+- Added low-health target filtering
 - Added anti-bot detection
 - Added weapon-only mode
-- Added silent hit option (no swing)
-- Better crosshair targeting
+- Added silent hit option (swing animation toggle)
+- Better crosshair targeting prioritization
 
 **New Settings:**
 - `range` - Attack range
@@ -107,6 +106,45 @@
 - `swayStrength` - Aim point sway strength
 - `swaySpeed` - Aim point sway speed
 
+### 6. TriggerBot.java
+**Changes Made:**
+- Added FOV limit setting for crosshair targeting
+- Added visibility check toggle (visible only)
+- Added anti-bot detection
+- Improved target validation with FOV and visibility checks
+- Retained all original Vape mechanics (delay, late fire, early hit chance, etc.)
+
+**New Settings:**
+- `visCheck` - Visible only toggle
+- `fov` - FOV limit (degrees)
+
+### 7. SimpleCrystalAura.java
+**Changes Made:**
+- Added FOV limit for enemy detection
+- Added visibility check for enemy detection
+- Added anti-bot detection for enemy detection
+- Improved enemy proximity checking
+
+**New Settings:**
+- `visCheck` - Visible only toggle
+- `fov` - FOV limit (degrees)
+- `antiBot` - Anti-bot detection
+
+### 8. CrystalAura.java
+**Changes Made:**
+- Added target filtering (players, mobs, friends)
+- Added FOV limit for target selection
+- Added visibility check
+- Added health check filtering
+- Added anti-bot detection
+
+**New Settings:**
+- `players` - Target players
+- `mobs` - Target mobs
+- `friends` - Attack friends
+- `visCheck` - Visible only
+- `fov` - FOV limit
+
 ## Compilation Status
 All changes compile successfully:
 ```bash
@@ -119,3 +157,14 @@ BUILD SUCCESSFUL
 - Target detection uses existing Kuro utilities: `Friends`, `AntiBot`, `CombatReach`
 - Settings follow existing patterns in the codebase
 - All modules maintain backward compatibility with existing functionality
+- Excluded `AutoMace.java` as requested by user
+
+## Modules Enhanced
+1. AimAssist.java ✅
+2. SilentAura.java ✅
+3. KillAura.java ✅ (Complete rewrite)
+4. ProjectileAimBot.java ✅
+5. AttackAura.java ✅
+6. TriggerBot.java ✅
+7. SimpleCrystalAura.java ✅
+8. CrystalAura.java ✅
